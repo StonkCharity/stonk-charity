@@ -1,0 +1,19 @@
+[Unit]
+Description=Stonk Charity health check for /api/status
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=stonkcharity
+Group=stonkcharity
+WorkingDirectory=/srv/stonkcharity
+EnvironmentFile=/root/stonkcharity-ops/api.env
+EnvironmentFile=-/root/stonkcharity-ops/addresses.env
+Environment=STATE_DIR=/var/lib/stonkcharity
+ExecStart=/usr/bin/flock -w 600 /var/lib/stonkcharity/health.lock /usr/bin/node --experimental-strip-types --no-warnings keeper/run.ts health
+TimeoutStartSec=10min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stonkcharity

@@ -1,0 +1,9 @@
+[Unit]
+Description=Stonk Charity: run a keeper pass as soon as launching opens
+
+[Path]
+PathChanged=/var/lib/stonkcharity/kick
+Unit=stonkcharity-keeper.service
+
+[Install]
+WantedBy=multi-user.target

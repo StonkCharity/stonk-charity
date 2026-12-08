@@ -1,0 +1,29 @@
+[Unit]
+Description=Stonk Charity API (logos, launches, sign-in, claims) on 127.0.0.1:8830
+After=network-online.target
+
+[Service]
+User=stonkcharity
+Group=stonkcharity
+WorkingDirectory=/srv/stonkcharity
+EnvironmentFile=/root/stonkcharity-ops/api.env
+Environment=PORT=8830
+Environment=NODE_ENV=production
+Environment=PUBLIC_URL=https://stonkcharity.xyz
+Environment=LOGO_DIR=/var/lib/stonkcharity/logos
+Environment=LOGO_PUBLIC_BASE=https://stonkcharity.xyz/logos
+Environment=DONATIONS_INDEX=/var/lib/stonkcharity/donations.json
+Environment=BURNS_INDEX=/var/lib/stonkcharity/burns.json
+Environment=STATUS=/var/lib/stonkcharity/status.json
+Environment=MAIN_TOKEN_FILE=/var/lib/stonkcharity/main-token.json
+ExecStart=/usr/bin/node --experimental-strip-types --no-warnings api/server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stonkcharity
+
+[Install]
+WantedBy=multi-user.target

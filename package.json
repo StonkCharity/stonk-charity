@@ -1,0 +1,34 @@
+{
+  "name": "stonk-charity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "build": "tsc -p web/tsconfig.json --noEmit && vite build --config web/vite.config.ts",
+    "check": "tsc -p web/tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "test:fork": "test-fork/run.sh"
+  },
+  "dependencies": {
+    "@raydium-io/raydium-sdk-v2": "0.2.69-alpha",
+    "@solana/spl-token": "0.4.15",
+    "@solana/spl-token-metadata": "0.1.6",
+    "@solana/wallet-standard-features": "1.5.0",
+    "@solana/web3.js": "1.99.0",
+    "@wallet-standard/app": "1.1.1",
+    "bn.js": "5.2.5",
+    "bs58": "6.0.0",
+    "buffer": "6.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/bn.js": "5.2.0",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vite-plugin-node-polyfills": "0.28.0"
+  }
+}

@@ -1,0 +1,43 @@
+# stonkcharity site. Replaces the "# stonkcharity holding page" blocks.
+www.stonkcharity.xyz {
+	redir https://stonkcharity.xyz{uri} permanent
+}
+stonkcharity.xyz {
+	encode zstd gzip
+
+	# The API, on loopback only: this block is the only way in.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8830
+	}
+
+	# ⛔⛔ Logos and token metadata live OUTSIDE the deploy root: the site deploys with rsync --delete,
+	# and each token's logo URL is fixed on chain for ever, so a logo inside dist/ would be wiped.
+	handle_path /logos/* {
+		root * /var/lib/stonkcharity/logos
+		# Content addressed by hash: a URL can never serve different bytes.
+		header Cache-Control "public, max-age=31536000, immutable"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+
+	handle {
+		root * /srv/stonkcharity/web
+		# Real paths (/launch, /token/0x…): every refresh and shared link needs the SPA fallback.
+		try_files {path} /index.html
+		file_server
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	# ⛔ The entry document is never pinned, or a deploy stays invisible to returning visitors.
+	@entry path / /index.html
+	header @entry Cache-Control "no-cache"
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+}

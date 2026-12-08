@@ -1,0 +1,22 @@
+[Unit]
+Description=Stonk Charity donation trigger: kicks a keeper pass when a charity share reaches $10
+After=network-online.target
+
+[Service]
+User=stonkcharity
+Group=stonkcharity
+WorkingDirectory=/srv/stonkcharity
+EnvironmentFile=/root/stonkcharity-ops/api.env
+# No key here: it only writes the kick file.
+Environment=STATE_DIR=/var/lib/stonkcharity
+ExecStart=/usr/bin/node --experimental-strip-types --no-warnings keeper/run.ts trigger
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stonkcharity
+
+[Install]
+WantedBy=multi-user.target

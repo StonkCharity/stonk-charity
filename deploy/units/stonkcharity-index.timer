@@ -1,0 +1,11 @@
+[Unit]
+Description=Stonk Charity index, every 5 min
+
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=20
+Persistent=false
+
+[Install]
+WantedBy=timers.target

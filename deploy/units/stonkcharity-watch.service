@@ -1,0 +1,23 @@
+[Unit]
+Description=Stonk Charity launch gate: opens launching when our own token launches (exits once open)
+After=network-online.target
+
+[Service]
+User=stonkcharity
+Group=stonkcharity
+WorkingDirectory=/srv/stonkcharity
+EnvironmentFile=/root/stonkcharity-ops/api.env
+# MAIN_WALLET + MAIN_SYMBOL live in api.env. No key here.
+Environment=STATE_DIR=/var/lib/stonkcharity
+ExecStart=/usr/bin/node --experimental-strip-types --no-warnings keeper/run.ts watch
+# exits 0 once launching is open; a crash restarts it
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/stonkcharity
+
+[Install]
+WantedBy=multi-user.target
