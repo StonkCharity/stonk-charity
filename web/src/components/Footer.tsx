@@ -1,9 +1,9 @@
-import { X_HANDLE, X_URL } from '../lib/brand.ts'
+import { GITHUB_HANDLE, GITHUB_URL, X_HANDLE, X_URL } from '../lib/brand.ts'
 import { accountUrl } from '../lib/format.ts'
 import { CHARITY_PROGRAM } from '../lib/constants.ts'
 import { CHARITIES_PAGE, CLAIM, EXPLORE, HOW, LAUNCH } from '../lib/router.ts'
 import { Link } from './Link.tsx'
-import { Mark, XIcon } from './Header.tsx'
+import { GithubIcon, Mark, XIcon } from './Header.tsx'
 
 export function Footer() {
   return (
@@ -44,6 +44,10 @@ export function Footer() {
               <a className="ftr__social" href={X_URL} target="_blank" rel="noreferrer noopener">
                 <span className="hdr__x"><XIcon /></span>
                 {X_HANDLE}
+              </a>
+              <a className="ftr__social" href={GITHUB_URL} target="_blank" rel="noreferrer noopener">
+                <span className="hdr__x"><GithubIcon /></span>
+                {GITHUB_HANDLE}
               </a>
             </div>
           </div>

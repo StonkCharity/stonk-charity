@@ -2,6 +2,8 @@ export const SITE_NAME = 'Stonk Charity'
 export const SITE_URL = 'https://stonkcharity.xyz'
 export const X_URL = 'https://x.com/stonkcharity'
 export const X_HANDLE = 'stonkcharity'
+export const GITHUB_URL = 'https://github.com/StonkCharity/stonk-charity'
+export const GITHUB_HANDLE = 'StonkCharity'
 export const TAGLINE = 'Launch a token on StonkFun and its trading fees go to a charity, for good.'
 
 /**
