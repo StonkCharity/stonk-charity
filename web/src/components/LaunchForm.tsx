@@ -322,7 +322,7 @@ export function LaunchForm() {
         </div>
 
         {site.known && !gateOpen && (
-          <div className="gate" role="status">Launching opens when ${site.mainSymbol} launches.</div>
+          <div className="gate" role="status">{site.closed ? 'Launching is closed.' : `Launching opens when $${site.mainSymbol} launches.`}</div>
         )}
 
         <div className="launch__grid">

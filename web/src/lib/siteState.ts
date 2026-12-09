@@ -22,6 +22,8 @@ export type SiteToken = {
 }
 export type SiteState = {
   launchOpen: boolean
+  /** Launching closed for good (the site was wound down). */
+  closed: boolean
   token: SiteToken | null
   known: boolean
   /** The launch transaction's address lookup table, or '' for none. */
@@ -30,7 +32,7 @@ export type SiteState = {
   mainSymbol: string
 }
 
-export const CLOSED: SiteState = { launchOpen: false, token: null, known: false, lut: '', mainSymbol: 'CHARITY' }
+export const CLOSED: SiteState = { launchOpen: false, closed: false, token: null, known: false, lut: '', mainSymbol: 'CHARITY' }
 /** While closed somebody is waiting on it (every 3 s); once open it only needs to notice a change eventually. */
 export const POLL_CLOSED_MS = 3000
 export const POLL_OPEN_MS = 60_000
@@ -39,12 +41,13 @@ export const isBase58Key = (s: unknown): s is string => typeof s === 'string' &&
 
 export function parseSite(raw: unknown): SiteState | null {
   if (!raw || typeof raw !== 'object') return null
-  const r = raw as { launchOpen?: unknown; token?: Record<string, unknown> | null; config?: Record<string, unknown> }
+  const r = raw as { launchOpen?: unknown; closed?: unknown; token?: Record<string, unknown> | null; config?: Record<string, unknown> }
   if (typeof r.launchOpen !== 'boolean') return null
   const t = r.token
   const cfg = r.config ?? {}
   return {
-    launchOpen: r.launchOpen,
+    launchOpen: r.launchOpen && r.closed !== true,
+    closed: r.closed === true,
     known: true,
     lut: isBase58Key(cfg.lut) ? cfg.lut : '',
     mainSymbol: typeof cfg.mainSymbol === 'string' && /^[A-Za-z0-9]{1,10}$/.test(cfg.mainSymbol) ? cfg.mainSymbol : 'CHARITY',

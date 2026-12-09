@@ -16,6 +16,7 @@ import { MyTokens } from './components/MyTokens.tsx'
 import { Claim } from './components/Claim.tsx'
 import { TokenPage } from './components/TokenPage.tsx'
 import { AdminUpgrade } from './components/AdminUpgrade.tsx'
+import { AdminClose } from './components/AdminClose.tsx'
 import { Footer } from './components/Footer.tsx'
 
 function Site() {
@@ -26,6 +27,7 @@ function Site() {
       <main>
         {route.name === 'token' ? <TokenPage mint={route.mint} />
           : route.name === 'admin-upgrade' ? <AdminUpgrade />
+          : route.name === 'admin-close' ? <AdminClose />
           : route.name === 'mine' ? <MyTokens />
           : route.name === 'claim' ? <Claim />
           : route.name === 'how' ? <HowItWorksPage />

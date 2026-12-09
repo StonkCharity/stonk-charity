@@ -73,3 +73,22 @@ export function upgradeIx(o: { buffer: PublicKey; authority: PublicKey; spill?: 
     data: Buffer.from(data),
   })
 }
+
+/**
+ * Close the program for good (loader instruction 5, Close): the program-data account's rent goes to
+ * `recipient`, and the program can never run or be redeployed at this address again.
+ */
+export function closeProgramIx(o: { authority: PublicKey; recipient: PublicKey }): TransactionInstruction {
+  const data = new Uint8Array(4)
+  new DataView(data.buffer).setUint32(0, 5, true)
+  return new TransactionInstruction({
+    programId: LOADER,
+    keys: [
+      { pubkey: programDataAddress, isSigner: false, isWritable: true },
+      { pubkey: o.recipient, isSigner: false, isWritable: true },
+      { pubkey: o.authority, isSigner: true, isWritable: false },
+      { pubkey: PROGRAM_ID, isSigner: false, isWritable: true },
+    ],
+    data: Buffer.from(data),
+  })
+}

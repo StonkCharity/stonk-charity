@@ -16,6 +16,7 @@ export type Route =
   | { name: 'claim' }
   | { name: 'token'; mint: string }
   | { name: 'admin-upgrade' }
+  | { name: 'admin-close' }
 
 const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/
 
@@ -28,6 +29,7 @@ export function parsePath(pathname: string): Route {
   if (p === '/my-tokens') return { name: 'mine' }
   if (p === '/claim') return { name: 'claim' }
   if (p === '/admin/upgrade') return { name: 'admin-upgrade' }
+  if (p === '/admin/close') return { name: 'admin-close' }
   if (p.startsWith('/token/')) {
     const a = p.slice('/token/'.length).split('/')[0] ?? ''
     /* ⚠ Validated here: a malformed mint in the URL is "no such token", not an RPC error. */

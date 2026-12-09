@@ -40,6 +40,8 @@ const BURNS = process.env.BURNS_INDEX ?? '/var/lib/stonkcharity/burns.json'
 const DONATIONS = process.env.DONATIONS_INDEX ?? '/var/lib/stonkcharity/donations.json'
 const MAIN_TOKEN_FILE = process.env.MAIN_TOKEN_FILE ?? '/var/lib/stonkcharity/main-token.json'
 const GATE_OFF = process.env.LAUNCH_GATE === 'off'
+/* ⛔ Wound down for good (operator, 9 Dec 2026): launching closed whatever the gate says; our own token stays shown. */
+const LAUNCH_CLOSED = process.env.LAUNCH_CLOSED === '1'
 const PUBLIC_URL = process.env.PUBLIC_URL ?? 'https://stonkcharity.xyz'
 const MAX_BYTES = 4 * 1024 * 1024
 const SOL_RPC = process.env.SOL_RPC ?? ''
@@ -48,7 +50,7 @@ const conn = SOL_RPC ? new Connection(SOL_RPC, 'confirmed') : null
 /* ── the launch gate ────────────────────────────────────────────────────────────────────────────
    ⛔ Closed is the default. A missing or unreadable file never reads as "open". */
 const isMint = (s) => typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)
-export function siteState(file = MAIN_TOKEN_FILE, gateOff = GATE_OFF) {
+export function siteState(file = MAIN_TOKEN_FILE, gateOff = GATE_OFF, closed = LAUNCH_CLOSED) {
   let token = null
   try {
     const t = JSON.parse(readFileSync(file, 'utf8'))
@@ -60,6 +62,7 @@ export function siteState(file = MAIN_TOKEN_FILE, gateOff = GATE_OFF) {
       }
     }
   } catch { /* no record: closed */ }
+  if (closed) return { launchOpen: false, closed: true, token }
   return { launchOpen: gateOff || token !== null, token }
 }
 const CLOSED = { error: 'launching is closed' }
